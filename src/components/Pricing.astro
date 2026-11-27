@@ -4,7 +4,7 @@ const packages = [
   {
     id: 'essential',
     name: 'Essential',
-    description: 'An essential cleaning package to maintain the freshness and clarity of your vehicle.',
+    description: 'A cost-effective maintenance package meant for vehicles that are maintained often.',
     features: ['Exterior wash and dry', 'Interior vacuum and wipe down', 'Ceramic spray sealant', 'Final detailed touches'],
     time: '1 to 1.5 hours',
     pricing: {
@@ -18,8 +18,8 @@ const packages = [
   {
     id: 'premium',
     name: 'Premium',
-    description: 'A deeper, more comprehensive package for detailed care of both interior and exterior.',
-    features: ['Exterior wash and dry', 'Detailed exterior cleaning', 'Interior vacuum and wipe down', 'Detailed interior cleaning', 'Ceramic spray sealant', 'Final detailed touches'],
+    description: 'Detailed care for the interior and exterior, providing a deeper clean and lasting protective finish.',
+    features: ['Exterior wash and dry', 'Detailed exterior cleaning', 'Interior vacuum and wipe down', 'Detailed interior cleaning', 'Leather attention', 'Ceramic spray sealant', 'Final detailed touches'],
     time: '2 to 2.5 hours',
     pricing: {
       hatchback: 650,
@@ -42,15 +42,15 @@ const protectionBundles = [
       'Paint enhancement',
       '1 Year ceramic coating'
     ],
-    time: '5 to 6 hours',
-    price: 2700,
+    time: '6 to 7 hours',
+    price: 3000,
     icon: 'shimmer',
     popular: false
   },
   {
     id: 'bundle-tier-2',
     name: 'Tier 2 Bundle',
-    description: 'Our highly recommended standard bundle designed for serious paint restoration. We restore all faded plastic trim to deep black and perform clay bar decontamination, followed by a precise single-stage machine correction to eliminate up to 70% of swirls. Sealed under a premium 3-year ceramic coating for a deep candy gloss.',
+    description: 'This bundle is designed for serious paint restoration. We restore all faded plastic trim to deep black and perform clay bar decontamination, followed by a precise single-stage machine correction to eliminate up to 75% of swirls depending on paint condition. Sealed under a premium 3-year ceramic coating to provide protection and gloss.',
     features: [
       'Exterior detail',
       'Trim restoration',
@@ -85,22 +85,45 @@ const protectionBundles = [
 
 const detailingPackages = [
   {
+    id: 'the-full-detail',
+    name: 'The Full Detail',
+    description: 'The ultimate full-treatment cleaning package designed to get your vehicle as deeply decontaminated and spotless as possible, inside and out. We tackle embedded paint impurities, deep wheel buildup, faded exterior trim, and every interior surface—including leather, carpets, and door jambs—before locking in a durable ceramic sealant.',
+    features: [
+      'Exterior detail',
+      'Paint decontamination',
+      'Detailed wheel cleaning',
+      'Exterior trim restoration',
+      'Ceramic sealant',
+      'Interior detail',
+      'Leather attention',
+      'Carpet detailing',
+      'Door jamb detailing'
+    ],
+    time: '5 to 6 hours',
+    pricing: {
+      hatchback: 1400,
+      suvSedan: 1500,
+      truckVan: 1600
+    },
+    icon: 'crown',
+    popular: false
+  },
+  {
     id: 'exterior-detail',
     name: 'Exterior Detail',
-    description: 'A meticulous multi-stage exterior decontamination wash process designed to lift road grime and paint impurities. We perform a clay bar decontamination, restore faded exterior plastic trim to a deep black finish, and detail wheels to absolute perfection, revealing a high-gloss, clean paint surface.',
+    description: 'A thorough exterior decontamination and protection package designed to restore a deep, glossy finish. We perform a meticulous wash and exterior detailing, deep wheel cleaning, and full paint decontamination before locking in protection with a durable ceramic sealant.',
     features: [
-      'Multi stage exterior wash',
-      'Clay bar decontamination',
-      'Deep wheel detailing',
-      'Trim restoration',
-      'Ceramic spray sealant',
-      'Final detailed touches'
+      'Exterior wash and dry',
+      'Exterior detailing',
+      'Deep wheel cleaning',
+      'Paint decontamination',
+      'Ceramic sealant'
     ],
     time: '2 to 2.5 hours',
     pricing: {
-      hatchback: 600,
-      suvSedan: 650,
-      truckVan: 700
+      hatchback: 650,
+      suvSedan: 700,
+      truckVan: 750
     },
     icon: 'brush',
     popular: false
@@ -113,8 +136,8 @@ const additionalOptions = [
     name: 'Paint Correction',
     description: 'Our professional machine polishing service is designed to permanently remove paint imperfections, such as swirl marks, light scratches, hazing, and oxidation. By utilizing specialized dual-action polishers, micro-abrasive compounds, and premium foam or wool pads, we carefully level the clear coat to expose a flawless, mirror-like finish. This process restores the paint\'s original depth, clarity, and gloss, preparing the surface perfectly for high-end ceramic coatings.',
     options: [
-      { label: 'One Stage Correction (2-2.5h)', price: 2300 },
-      { label: 'Two Stage Correction (3-4h)', price: 3800 }
+      { label: 'One Stage Correction (2-2.5h)', price: 2500 },
+      { label: 'Two Stage Correction (3-4h)', price: 4000 }
     ]
   },
   {
@@ -122,7 +145,6 @@ const additionalOptions = [
     name: 'Ceramic Coating',
     description: 'Experience the ultimate shield for your vehicle\'s paintwork with our state-of-the-art ceramic coatings. This liquid nanostructure chemically bonds to the clear coat, creating a sacrificial hydrophobic barrier that repels water, road grime, mud, and environmental contaminants. It offers superior resistance against UV damage, oxidation, light swirls, chemical etching, and bird droppings, while locking in an intense, mirror-like gloss.',
     options: [
-      { label: '3 Month Coating', price: 400 },
       { label: '12 Month Coating', price: 1000 },
       { label: '3 Year Coating', price: 3500 },
       { label: '5 Year Coating', price: 5500 }
@@ -132,14 +154,23 @@ const additionalOptions = [
     id: 'paint-enhancement',
     name: 'Paint Enhancement',
     description: 'A cost-effective machine polishing service designed for vehicles with relatively healthy paint that just need an extra boost of shine. We perform a light, single-stage polishing process that targets very fine swirls, light wash marring, and dullness to dramatically enhance paint clarity and gloss.',
-    price: 1500
+    price: 1800
   },
   {
-    id: 'interior-screen-ppf',
-    name: 'Interior Screen PPF',
-    description: 'Precision-cut clear Paint Protection Film for vehicle infotainment displays, digital instrument clusters, and touch control screens. Protects sensitive glass and gloss panels against scratches, fingerprints, and UV wear.',
-    customPrice: 'Price on Request',
-    whatsappLink: 'https://wa.me/27605670893?text=Hi%20James!%20I%27d%20like%20to%20inquire%20about%20Interior%20Screen%20PPF.'
+    id: 'engine-bay-detail',
+    name: 'Engine Bay Detail',
+    description: 'Careful degreasing, cleaning, and dressing of your engine compartment to safely remove built-up dust, oil, and road grime, leaving plastics and hoses with a clean satin finish.',
+    pricing: {
+      hatchback: 150,
+      suvSedan: 200,
+      truckVan: 250
+    }
+  },
+  {
+    id: 'glass-shield-coating',
+    name: 'Glass Shield Coating',
+    description: 'A hydrophobic protective coating for your vehicle\'s glass surfaces that repels rain and protects against stubborn water spots caused by rainfall, improving wet-weather visibility with durability that lasts up to 2 years.',
+    price: 900
   }
 ];
 
@@ -181,14 +212,14 @@ const icons = {
     {/* Main Packages */}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-32 max-w-5xl mx-auto">
       {packages.map((pkg) => (
-        <div class={`package-card relative flex flex-col p-10 bg-white border-2 ${pkg.popular ? 'border-blue-600 shadow-xl shadow-blue-600/10' : 'border-neutral-200'} rounded-2xl transition-all duration-300 group overflow-hidden`} data-pkg={JSON.stringify(pkg)}>
+        <div class={`package-card relative flex flex-col p-8 sm:p-10 bg-white border-2 ${pkg.popular ? 'border-blue-600 shadow-xl shadow-blue-600/10' : 'border-neutral-200'} rounded-2xl transition-all duration-300 group overflow-hidden`} data-pkg={JSON.stringify(pkg)}>
           {pkg.popular && (
             <div class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-black uppercase tracking-[0.2em] px-8 py-2 transform translate-x-[35%] translate-y-[100%] rotate-45">
               POPULAR
             </div>
           )}
           
-          <div class="mb-10 md:min-h-[180px]">
+          <div class="mb-10 md:min-h-[160px]">
             <div class="text-blue-600 mb-6 group-hover:scale-105 transition-transform" set:html={icons[pkg.icon]} />
             <h3 class="text-4xl font-black uppercase tracking-wider mb-4 border-b-2 border-neutral-100 pb-4">{pkg.name}</h3>
             <p class="text-neutral-600 font-light leading-relaxed text-sm">{pkg.description}</p>
@@ -210,7 +241,7 @@ const icons = {
             </div>
           </div>
 
-          <div class="mb-12 space-y-4 md:min-h-[180px]">
+          <div class="mb-12 space-y-4 flex-grow">
             <h4 class="text-xs font-black text-neutral-900 uppercase tracking-widest border-l-4 border-blue-600 pl-4 mb-6">What's Included</h4>
             <ul class="space-y-3">
               {pkg.features.map(f => (
@@ -324,14 +355,14 @@ const icons = {
       </div>
     </div>
 
-    {/* Exterior Detailing Header */}
+    {/* Full Detailing Header */}
     <div class="text-center mb-20 mt-12">
-       <h3 class="text-4xl font-black uppercase tracking-tight text-neutral-900 mb-4">Exterior <span class="text-blue-600">Detailing</span></h3>
+       <h3 class="text-4xl font-black uppercase tracking-tight text-neutral-900 mb-4">Full <span class="text-blue-600">Detailing</span></h3>
        <div class="w-16 h-1 bg-blue-600 mx-auto"></div>
     </div>
 
-    {/* Exterior Detailing Grid */}
-    <div class="grid grid-cols-1 gap-10 mb-32 max-w-2xl mx-auto">
+    {/* Full Detailing Grid */}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-32 max-w-5xl mx-auto">
       {detailingPackages.map((pkg) => (
         <div class={`package-card relative flex flex-col p-10 bg-white border-2 ${pkg.popular ? 'border-blue-600 shadow-xl shadow-blue-600/10' : 'border-neutral-200'} rounded-2xl transition-all duration-300 group overflow-hidden`} data-pkg={JSON.stringify(pkg)}>
           {pkg.popular && (
@@ -340,7 +371,7 @@ const icons = {
             </div>
           )}
           
-          <div class="mb-10 md:min-h-[160px]">
+          <div class="mb-10 md:min-h-[240px]">
             <div class="text-blue-600 mb-6 group-hover:scale-105 transition-transform" set:html={icons[pkg.icon]} />
             <h3 class="text-4xl font-black uppercase tracking-wider mb-4 border-b-2 border-neutral-100 pb-4">{pkg.name}</h3>
             <p class="text-neutral-600 font-light leading-relaxed text-sm">{pkg.description}</p>
